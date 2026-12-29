@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110e">
+<title>Somali Crypto AI | Intelligence Terminal</title>
+<style>
+:root{--bg:#07110e;--panel:#0d1b16;--panel2:#10231b;--green:#39f59a;--green2:#17b978;--gold:#e8c45b;--text:#effff6;--muted:#9bb5a8;--line:#214332;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#102b20 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#08150ff2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.wrap{max-width:1180px;margin:auto;padding:16px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:900;letter-spacing:.5px;color:var(--gold)}.brand span{color:var(--green)}
+.pill{border:1px solid var(--line);border-radius:30px;padding:6px 11px;color:var(--green);font-size:12px}
+nav{display:flex;gap:17px;flex-wrap:wrap;margin-top:12px}nav a{color:var(--muted);text-decoration:none;font-size:13px}nav a:hover{color:var(--green)}
+main{max-width:1180px;margin:auto;padding:24px 16px 50px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.1;color:var(--gold);margin:10px 0}
+h2{font-size:20px;margin:0 0 14px;color:var(--text)}h3{font-size:14px;color:var(--gold);margin:0 0 10px}
+.sub,.muted,.hint{color:var(--muted)}.sub{margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:22px}
+.card{background:linear-gradient(145deg,#102219,#0b1712);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0;box-shadow:0 8px 28px #0002}
+.kpi{font-size:22px;font-weight:800;color:var(--green)}.kpi.gold{color:var(--gold)}.small{font-size:12px;color:var(--muted)}
+section{margin-top:28px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+input,textarea,select{width:100%;background:#07130e;border:1px solid #315641;border-radius:9px;color:var(--text);padding:12px;font:inherit}
+textarea{min-height:125px;resize:vertical}button{border:1px solid #367c55;background:linear-gradient(90deg,#1fc77b,#39f59a);color:#052013;padding:11px 15px;border-radius:9px;font-weight:800;cursor:pointer}
+button.secondary{background:#12251b;color:var(--gold);border-color:#6e5c26}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row input{flex:1;min-width:180px}
+.status{margin:10px 0;color:var(--muted);font-size:13px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}td strong{color:var(--green)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 8px;font-size:11px;color:var(--gold)}
+.notice{border:1px solid #665727;background:#211d0d;color:#f3e5b2;border-radius:12px;padding:13px;font-size:13px}
+.walletbox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid var(--line);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:460px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:13px}.brand{font-size:18px}main{padding:18px 12px 35px}.card{padding:14px}.kpi{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="head"><div class="brand">SOMALI <span>CRYPTO AI</span></div><div class="pill">● READ-ONLY INTELLIGENCE</div></div>
+  <nav><a href="#overview">Guudmar</a><a href="#scanner">Coin Lookup</a><a href="#filters">Shuruudaha</a><a href="#whales">Whale Watchlist</a><a href="#wallet">Wallet Safety</a></nav>
+</div></header>
+<main>
+  <section id="overview">
+    <h1>Memecoin Intelligence Terminal</h1>
+    <p class="sub">Falanqayn xog suuq, hubin khatar iyo la socod cinwaannada public-ka ah. Ma aha adeeg fulin trade.</p>
+    <div class="grid">
+      <div class="card"><h3>Market Data</h3><div class="kpi">LIVE LOOKUP</div><div class="small">DexScreener public data</div></div>
+      <div class="card"><h3>Risk Review</h3><div class="kpi gold">MANUAL</div><div class="small">Xogta aan API laga helin lama qiyaasayo</div></div>
+      <div class="card"><h3>Whale Watchlist</h3><div class="kpi" id="whaleCount">0 / 53</div><div class="small">Cinwaanno aad adigu geliso</div></div>
+      <div class="card"><h3>Network</h3><div class="kpi">SOLANA</div><div class="small">Suuqa Solana</div></div>
+    </div>
+  </section>
+
+  <section id="scanner" class="two">
+    <div class="card">
+      <h2>Coin Lookup</h2>
+      <p class="small">Geli Solana token mint address si aad u aragto xogta pair-ka ee DexScreener.</p>
+      <div class="row"><input id="mint" placeholder="Solana token mint address" autocomplete="off"><button id="lookupBtn">Baadh</button></div>
+      <div id="lookupStatus" class="status" aria-live="polite">Sugaya token address.</div>
+      <div id="coinResult" class="small">Natiijada xogta suuqa halkan ayay ka muuqanaysaa.</div>
+    </div>
+    <div class="card" id="filters">
+      <h2>Research Filters</h2>
+      <div class="row"><span class="tag">Market cap: $40K–$250K</span><span class="tag">Volume > Market cap</span></div>
+      <p class="small">Kuwani waa xuduudo baaritaan oo keliya, ma aha talo iibsi ama signal.</p>
+      <div class="notice">Top holders, wallet clusters, liquidity lock iyo token authority waxay u baahan yihiin xog on-chain oo la xaqiijiyey. Dashboard-ku ma muujinayo “0% risk” haddii aan caddayn jirin.</div>
+    </div>
+  </section>
+
+  <section id="whales" class="two">
+    <div class="card">
+      <h2>Whale Watchlist</h2>
+      <p class="small">Ku dheji public wallet addresses-kaaga, mid sadar kasta. Ha gelin seed phrase ama private key.</p>
+      <textarea id="whaleInput" placeholder="Public wallet address 1&#10;Public wallet address 2&#10;..."></textarea>
+      <div class="row"><button id="saveWhales">Cusboonaysii liiska</button><span id="whaleStatus" class="status">Liiska wuxuu ku jiraa browser-kan oo keliya.</span></div>
+    </div>
+    <div class="card">
+      <h2>Watchlist Summary</h2>
+      <div class="kpi gold" id="validWhales">0</div>
+      <p class="small">Cinwaanno la geliyey. Tirada 53 lama buuxinayo ilaa cinwaannada dhabta ah la geliyo.</p>
+      <div id="whalePreview" class="small">Liisku weli madhan yahay.</div>
+    </div>
+  </section>
+
+  <section id="wallet">
+    <div class="card">
+      <div class="walletbox"><div><h2>Phantom Wallet Safety</h2><p class="small">No wallet connection or transaction signing is enabled in this research-only build.</p></div><span class="tag">NOT CONNECTED</span></div>
+      <div class="notice">Ha gelin seed phrase, private key ama recovery phrase website kasta. Phantom ha ku isticmaalin link aanad hubin. Xogta public wallet address waxaa lagu baari karaa explorer si gooni ah.</div>
+    </div>
+  </section>
+</main>
+<footer>SOMALI CRYPTO AI · NEON GREEN + GOLD · RESEARCH BUILD v1.1<br>Macluumaad waxbarasho oo keliya. Ma bixiyo signals, talo maalgashi ama fulin transactions.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const usd=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number(n)||0);
+const compact=n=>new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2}).format(Number(n)||0);
+async function lookup(){
+ const address=$('mint').value.trim(); if(!address){$('lookupStatus').textContent='Geli token mint address.';return;}
+ $('lookupBtn').disabled=true;$('lookupStatus').textContent='Xogta DexScreener waa la raadinayaa...';$('coinResult').textContent='';
+ try{
+  const r=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+encodeURIComponent(address));
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json();const pairs=(d.pairs||[]).filter(p=>(p.chainId||'').toLowerCase()==='solana');
+  if(!pairs.length){$('lookupStatus').textContent='Solana pair xogtiisa lama helin.';return;}
+  pairs.sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
+  const p=pairs[0],base=p.baseToken||{},tx=p.txns?.h24||{};
+  const mc=p.marketCap??p.fdv??null,vol=p.volume?.h24??null,liq=p.liquidity?.usd??null;
+  const rows=[
+   ['Token',`${base.name||'Unknown'} (${base.symbol||'?'})`],
+   ['Pair',p.quoteToken?.symbol||'Unknown'],
+   ['Price',p.priceUsd?usd(p.priceUsd):'Not available'],
+   ['Market cap / FDV',mc===null?'Not supplied':usd(mc)],
+   ['24h volume',vol===null?'Not supplied':usd(vol)],
+   ['Liquidity',liq===null?'Not supplied':usd(liq)],
+   ['24h transactions',`${tx.buys||0} buys / ${tx.sells||0} sells`],
+   ['Pair age',p.pairCreatedAt?new Date(p.pairCreatedAt).toLocaleString():'Not supplied']
+  ];
+  const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('coinResult').innerHTML='<div class="tablewrap"><table>'+rows.map(([k,v])=>'<tr><th>'+safe(k)+'</th><td>'+safe(v)+'</td></tr>').join('')+'</table></div><p class="small">Source: DexScreener · Pair: '+safe(p.dexId||'unknown')+' · Market cap may be unavailable or represented by FDV.</p>';
+  $('lookupStatus').textContent='Xogta waa la helay. Hubi pair-ka iyo saxnaanta token address-ka.';
+ }catch(e){$('lookupStatus').textContent='Xog lama helin. Hubi address-ka ama isku day mar kale.';console.error(e);}
+ finally{$('lookupBtn').disabled=false;}
+}
+$('lookupBtn').addEventListener('click',lookup);
+$('mint').addEventListener('keydown',e=>{if(e.key==='Enter')lookup();});
+function renderWhales(){
+ let list=[];try{list=JSON.parse(localStorage.getItem('sci_public_whales')||'[]')}catch{}
+ $('whaleCount').textContent=list.length+' / 53';$('validWhales').textContent=list.length;
+ $('whalePreview').textContent=list.length?list.slice(0,5).join(' · ')+(list.length>5?' · ...':''):'Liisku weli madhan yahay.';
+ $('whaleInput').value=list.join('\n');
+}
+$('saveWhales').addEventListener('click',()=>{
+ const list=[...new Set($('whaleInput').value.split(/\s+/).map(x=>x.trim()).filter(Boolean))];
+ if(list.length>53){$('whaleStatus').textContent='Ugu badnaan 53 cinwaan geli.';return;}
+ localStorage.setItem('sci_public_whales',JSON.stringify(list));
+ $('whaleStatus').textContent='Liiska waa la cusboonaysiiyey browser-kan.';renderWhales();
+});
+renderWhales();
+</script>
+</body>
+</html>
